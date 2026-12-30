@@ -866,6 +866,12 @@ lookup_nflash_rootfs_offset(hndnand_t *nfl, struct mtd_info *mtd, int offset, si
 	return shift + off;
 }
 
+int is_t64_expanded_rtac56u(void)
+{
+	return nvram_match("boardtype", "0x0646") && nvram_match("boardrev", "0x1100") &&
+	       nvram_match("model", "RT-AC56U");
+}
+
 int is_t64_expanded_rtac67u(void)
 {
 	return nvram_match("boardtype", "0x0646") && nvram_match("boardrev", "0x1103") &&
@@ -1098,7 +1104,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			  nvram_match("boardrev", "0x1200"))) {
 			bcm947xx_nflash_parts[nparts].size -= 0x100000;
 		}
-		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || (is_t64_expanded_ea6300v1() || (is_t64_expanded_dir868l() || (is_t64_expanded_rtac68u_a1a2() || (is_t64_expanded_rtac68u_b1c1() || (is_t64_expanded_rtac68u_v3() || (is_t64_expanded_rtac1900p() || (is_t64_expanded_rtac66ub1() || is_t64_expanded_rtac67u())))))))))))) {
+		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || (is_t64_expanded_ea6300v1() || (is_t64_expanded_dir868l() || (is_t64_expanded_rtac68u_a1a2() || (is_t64_expanded_rtac68u_b1c1() || (is_t64_expanded_rtac68u_v3() || (is_t64_expanded_rtac1900p() || (is_t64_expanded_rtac66ub1() || (is_t64_expanded_rtac67u() || is_t64_expanded_rtac56u()))))))))))))) {
 			bcm947xx_nflash_parts[nparts].size = 0x7C00000;
 		}
 		
@@ -1166,7 +1172,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			  nvram_match("boardrev", "0x1200"))) {
 			bcm947xx_nflash_parts[nparts].size -= 0x100000;
 		}
-		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || (is_t64_expanded_ea6300v1() || (is_t64_expanded_dir868l() || (is_t64_expanded_rtac68u_a1a2() || (is_t64_expanded_rtac68u_b1c1() || (is_t64_expanded_rtac68u_v3() || (is_t64_expanded_rtac1900p() || (is_t64_expanded_rtac66ub1() || is_t64_expanded_rtac67u())))))))))))) {
+		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || (is_t64_expanded_ea6300v1() || (is_t64_expanded_dir868l() || (is_t64_expanded_rtac68u_a1a2() || (is_t64_expanded_rtac68u_b1c1() || (is_t64_expanded_rtac68u_v3() || (is_t64_expanded_rtac1900p() || (is_t64_expanded_rtac66ub1() || (is_t64_expanded_rtac67u() || is_t64_expanded_rtac56u()))))))))))))) {
 			bcm947xx_nflash_parts[nparts].size = 0x7E00000 - shift;
 		}
     
