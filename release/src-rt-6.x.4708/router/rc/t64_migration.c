@@ -168,6 +168,20 @@ static const struct t64_board t64_boards[] = {
 		.srom_check = { "pci/1/1/sromrev", "pci/2/1/sromrev", NULL },
 	},
 	{
+		.name = "R6700v3",
+		.boardnum = "32",
+		.boardtype = "0x0646",
+		.boardrev = "0x1601",
+		.id_prefix = "U12H332T77",
+		.ids = { "U12H332T77_NETGEAR", NULL },
+		.bd_orig = 0x7200000,
+		.bd_size = 0x80000,
+		.in_place = 1,
+		.et_macs = { "et0macaddr", NULL },
+		.radio_macs = { "pci/1/1/macaddr", "pci/2/1/macaddr", NULL },
+		.srom_check = { "pci/1/1/sromrev", "pci/2/1/sromrev", NULL },
+	},
+	{
 		/* R6250: factory board_data sits at 0x200000 below linux (0x220000-0x7E00000) */
 		.name = "R6250",
 		.boardnum = "679",
