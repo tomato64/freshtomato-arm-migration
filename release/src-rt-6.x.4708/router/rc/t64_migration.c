@@ -320,7 +320,7 @@ void t64_migration_init(void)
 	int dirty = 0;
 
 	if ((board = find_board()) == NULL) {
-		if (get_model() == MODEL_EA6900) {
+		if (get_model() == MODEL_EA6900 || (get_model() == MODEL_EA6700 && strstr(nvram_safe_get("modelNumber"), "EA6500") == NULL)) {
 			if (!nvram_match("bootpartition", "0")) {
 				nvram_set("bootpartition", "0");
 				dirty = 1;
@@ -496,9 +496,13 @@ static unsigned int mtd_size(const char *name)
  * Checks flash and nvram as they are now, and changes neither.
  */
 
-static const char *find_ea6900_board_name(void)
+static const char *find_linksys_board_name(void)
 {
-	return (get_model() == MODEL_EA6900) ? "EA6900" : NULL;
+	if (get_model() == MODEL_EA6900)
+		return "EA6900";
+	if (get_model() == MODEL_EA6700 && strstr(nvram_safe_get("modelNumber"), "EA6500") == NULL)
+		return "EA6700";
+	return NULL;
 }
 
 static int check_linksys_status(const char *name, int dump)
@@ -648,7 +652,7 @@ int t64_status_main(int argc, char *argv[])
 	board = find_board();
 
 	if (!board) {
-		const char *lname = find_ea6900_board_name();
+		const char *lname = find_linksys_board_name();
 		if (lname)
 			return check_linksys_status(lname, dump);
 
