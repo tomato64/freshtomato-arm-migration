@@ -1,3 +1,8 @@
+r7900t64rec:
+	@printf 'UBI#\001' > wnrtool/compatible_r8000_t64.txt
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y AC3200=y BSD=y NOWL=y DEBUGFS=y BCM_RECVFILE=y LINUX_MTD=32 B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R7900-T64recovery" BOARDID_FILE="compatible_r8000_t64.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r7900init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y AC3200=y BSD=y NOWL=y DEBUGFS=y BCM_RECVFILE=y LINUX_MTD=32 B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R7900" BOARDID_FILE="compatible_r7900.txt" FW_CFG_FILE="tomato_cfg.h"
 
