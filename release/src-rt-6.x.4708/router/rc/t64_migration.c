@@ -320,7 +320,7 @@ void t64_migration_init(void)
 	int dirty = 0;
 
 	if ((board = find_board()) == NULL) {
-		if (get_model() == MODEL_EA6900 || (get_model() == MODEL_EA6700 && strstr(nvram_safe_get("modelNumber"), "EA6500") == NULL)) {
+		if (get_model() == MODEL_EA6900 || get_model() == MODEL_EA6700) {
 			if (!nvram_match("bootpartition", "0")) {
 				nvram_set("bootpartition", "0");
 				dirty = 1;
@@ -500,8 +500,8 @@ static const char *find_linksys_board_name(void)
 {
 	if (get_model() == MODEL_EA6900)
 		return "EA6900";
-	if (get_model() == MODEL_EA6700 && strstr(nvram_safe_get("modelNumber"), "EA6500") == NULL)
-		return "EA6700";
+	if (get_model() == MODEL_EA6700)
+		return (strstr(nvram_safe_get("modelNumber"), "EA6500") != NULL) ? "EA6500v2" : "EA6700";
 	return NULL;
 }
 
