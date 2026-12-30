@@ -1091,7 +1091,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			 nvram_match("boardtype", "0x0646") &&
 			 nvram_match("boardrev", "0x1110")) {
 			offset += 0x180000; /* Leave NETGEAR partitions alone */
-			if (nvram_match("board_id", "U12H245T00_NETGEAR"))
+			if (nvram_match("board_id", "U12H245T00_NETGEAR") || nvram_match("board_id", "U12H240T00_NETGEAR") || nvram_match("board_id", "U12H240T70_NETGEAR"))
 				bcm947xx_nflash_parts[nparts].size = 0x7BE0000;
 		}
 #else /* single core */
@@ -1162,7 +1162,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			 nvram_match("boardtype", "0x0646") &&
 			 nvram_match("boardrev", "0x1110")) {
 			bcm947xx_nflash_parts[nparts].size += 0x180000;
-			if (nvram_match("board_id", "U12H245T00_NETGEAR"))
+			if (nvram_match("board_id", "U12H245T00_NETGEAR") || nvram_match("board_id", "U12H240T00_NETGEAR") || nvram_match("board_id", "U12H240T70_NETGEAR"))
 				bcm947xx_nflash_parts[nparts].size = 0x7E00000 - shift;
 		}
 #else /* single core */
