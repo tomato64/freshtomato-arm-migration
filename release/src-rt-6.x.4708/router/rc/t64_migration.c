@@ -510,6 +510,8 @@ static const char *find_linksys_board_name(void)
 		return "WZR-1750DHP";
 	if (get_model() == MODEL_RTAC68U || get_model() == MODEL_RTAC68UV3)
 		return "RT-AC68U";
+	if (get_model() == MODEL_RTAC1900P)
+		return "RT-AC1900P";
 	if (get_model() == MODEL_EA6900)
 		return "EA6900";
 	if (get_model() == MODEL_EA6400)
