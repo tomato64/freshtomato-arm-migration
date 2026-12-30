@@ -866,6 +866,13 @@ lookup_nflash_rootfs_offset(hndnand_t *nfl, struct mtd_info *mtd, int offset, si
 	return shift + off;
 }
 
+int is_t64_expanded_ea6300v1(void)
+{
+	return (nvram_match("boardnum", "01") || nvram_match("boardnum", "1")) &&
+	       nvram_match("boardtype", "0x0646") && nvram_match("boardrev", "0x1100") &&
+	       nvram_match("modelNumber", "EA6300");
+}
+
 int is_t64_expanded_ea6400(void)
 {
 	return (nvram_match("boardnum", "01") || nvram_match("boardnum", "1")) &&
@@ -1046,7 +1053,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			  nvram_match("boardrev", "0x1200"))) {
 			bcm947xx_nflash_parts[nparts].size -= 0x100000;
 		}
-		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || is_t64_expanded_ea6400())))) {
+		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || is_t64_expanded_ea6300v1()))))) {
 			bcm947xx_nflash_parts[nparts].size = 0x7C00000;
 		}
 		
@@ -1114,7 +1121,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			  nvram_match("boardrev", "0x1200"))) {
 			bcm947xx_nflash_parts[nparts].size -= 0x100000;
 		}
-		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || is_t64_expanded_ea6400())))) {
+		else if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || is_t64_expanded_ea6300v1()))))) {
 			bcm947xx_nflash_parts[nparts].size = 0x7E00000 - shift;
 		}
     
