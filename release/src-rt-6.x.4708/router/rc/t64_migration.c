@@ -319,8 +319,23 @@ void t64_migration_init(void)
 	int copy_ok, orig_ok, id_ok, i;
 	int dirty = 0;
 
-	if ((board = find_board()) == NULL)
+	if ((board = find_board()) == NULL) {
+		if (get_model() == MODEL_EA6900) {
+			if (!nvram_match("bootpartition", "0")) {
+				nvram_set("bootpartition", "0");
+				dirty = 1;
+			}
+			if (!nvram_match("partialboots", "0")) {
+				nvram_set("partialboots", "0");
+				dirty = 1;
+			}
+			if (dirty) {
+				nvram_commit();
+				t64log("EA6900: set bootpartition=0 partialboots=0");
+			}
+		}
 		return;
+	}
 
 	t64log("%s board, factory board_data at 0x%x (0x%x bytes)", board->name, board->bd_orig, board->bd_size);
 
@@ -480,6 +495,149 @@ static unsigned int mtd_size(const char *name)
  *
  * Checks flash and nvram as they are now, and changes neither.
  */
+
+static int is_linksys_ea6xxx(void)
+{
+	int m = get_model();
+	return (m == MODEL_EA6400 || m == MODEL_EA6700 || m == MODEL_EA6900);
+}
+
+static const char *find_ea6900_board_name(void)
+{
+	return (get_model() == MODEL_EA6900) ? "EA6900" : NULL;
+}
+
+static int check_linksys_status(const char *name, int dump)
+{
+	int all_ok = 1;
+	const char *mac = nvram_get("et0macaddr");
+
+	if (!mac || bad_mac(mac))
+		mac = nvram_get("et2macaddr");
+
+	if (dump)
+		return 1;
+
+	printf("\nt64 = { model: '%s', ok: 0, bd: 0, checks: [] };\n", name);
+	status_check(&all_ok, mtd_size("linux") == 0x7C00000, "Flash layout: 124 MB available for Tomato64");
+	status_check(&all_ok, nvram_match("bootpartition", "0"), "Linksys CFE primary boot partition active (bootpartition=0)");
+	status_check(&all_ok, !bad_mac(mac), "LAN MAC address in NVRAM");
+	status_check(&all_ok, nvram_get("0:macaddr") || nvram_get("1:macaddr") ||
+	                     nvram_get("pci/1/1/macaddr") || nvram_get("pci/2/1/macaddr") ||
+	                     nvram_get("wl0_hwaddr"), "Wi-Fi radio data in NVRAM");
+	printf("t64.bd = 0;\nt64.ok = %d;\n", all_ok);
+	return !all_ok;
+}
+
+static void tar_write_hdr(const char *name, unsigned int size)
+{
+	unsigned char hdr[512];
+	unsigned int sum = 0;
+	int i;
+
+	memset(hdr, 0, sizeof(hdr));
+	snprintf((char *)hdr, 100, "%s", name);
+	snprintf((char *)hdr + 100, 8, "%07o", 0644);
+	snprintf((char *)hdr + 108, 8, "%07o", 0);
+	snprintf((char *)hdr + 116, 8, "%07o", 0);
+	snprintf((char *)hdr + 124, 12, "%011o", size);
+	snprintf((char *)hdr + 136, 12, "%011o", 0);
+	memset(hdr + 148, ' ', 8);
+	hdr[156] = '0';
+	memcpy(hdr + 257, "ustar", 5);
+	hdr[262] = ' ';
+	hdr[263] = ' ';
+	for (i = 0; i < 512; i++)
+		sum += hdr[i];
+	snprintf((char *)hdr + 148, 7, "%06o", sum);
+	hdr[155] = ' ';
+	fwrite(hdr, 1, 512, stdout);
+}
+
+static void tar_pad(unsigned int size)
+{
+	unsigned char z[512];
+	unsigned int rem = size & 511;
+
+	if (rem) {
+		memset(z, 0, sizeof(z));
+		fwrite(z, 1, 512 - rem, stdout);
+	}
+}
+
+static int stream_mtd_backup(void)
+{
+	FILE *fmtd, *fnv, *fd;
+	char line[128], mname[64], dev[32], arcname[96], san[48];
+	unsigned char *buf;
+	const size_t chunk = 65536;
+	int idx, i, j;
+	unsigned int sz, er;
+
+	if ((buf = malloc(chunk)) == NULL)
+		return 1;
+
+	if ((fmtd = fopen("/proc/mtd", "r")) != NULL) {
+		size_t n = fread(buf, 1, chunk, fmtd);
+		fclose(fmtd);
+		tar_write_hdr("proc_mtd.txt", (unsigned int)n);
+		fwrite(buf, 1, n, stdout);
+		tar_pad((unsigned int)n);
+	}
+
+	if ((fnv = popen("nvram show 2>/dev/null", "r")) != NULL) {
+		char *nvbuf = malloc(262144);
+		if (nvbuf) {
+			size_t n = fread(nvbuf, 1, 262144, fnv);
+			tar_write_hdr("nvram_show.txt", (unsigned int)n);
+			fwrite(nvbuf, 1, n, stdout);
+			tar_pad((unsigned int)n);
+			free(nvbuf);
+		}
+		pclose(fnv);
+	}
+
+	if ((fmtd = fopen("/proc/mtd", "r")) != NULL) {
+		while (fgets(line, sizeof(line), fmtd)) {
+			if (sscanf(line, "mtd%d: %x %x \"%63[^\"]\"", &idx, &sz, &er, mname) == 4) {
+				if (strcmp(mname, "rootfs") == 0)
+					continue;
+				for (i = 0, j = 0; mname[i] && j < (int)sizeof(san) - 1; i++) {
+					char c = mname[i];
+					san[j++] = ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+					            (c >= '0' && c <= '9') || c == '-' || c == '_') ? c : '_';
+				}
+				san[j] = '\0';
+				snprintf(dev, sizeof(dev), "/dev/mtd%dro", idx);
+				snprintf(arcname, sizeof(arcname), "mtd%d-%s.bin", idx, san);
+				if ((fd = fopen(dev, "rb")) != NULL) {
+					unsigned int rem = sz;
+					tar_write_hdr(arcname, sz);
+					while (rem > 0) {
+						size_t want = (rem > chunk) ? chunk : rem;
+						size_t got = fread(buf, 1, want, fd);
+						if (got == 0) {
+							memset(buf, 0xff, want);
+							got = want;
+						}
+						fwrite(buf, 1, got, stdout);
+						rem -= (unsigned int)got;
+					}
+					fclose(fd);
+					tar_pad(sz);
+				}
+			}
+		}
+		fclose(fmtd);
+	}
+
+	memset(buf, 0, 1024);
+	fwrite(buf, 1, 1024, stdout);
+	fflush(stdout);
+	free(buf);
+	return 0;
+}
+
 int t64_status_main(int argc, char *argv[])
 {
 	unsigned char *orig = NULL, *copy = NULL, *src;
@@ -490,16 +648,25 @@ int t64_status_main(int argc, char *argv[])
 	int ret = 1;
 	int dump = (argc > 1) && (strcmp(argv[1], "board_data") == 0);
 
+	if ((argc > 1) && (strcmp(argv[1], "mtd_backup") == 0))
+		return stream_mtd_backup();
+
 	board = find_board();
 
-	if (!dump)
-		printf("\nt64 = { model: '%s', ok: 0, bd: 0, checks: [] };\n", board ? board->name : "");
-
 	if (!board) {
-		if (!dump)
+		const char *lname = find_ea6900_board_name();
+		if (lname)
+			return check_linksys_status(lname, dump);
+
+		if (!dump) {
+			printf("\nt64 = { model: '', ok: 0, bd: 0, checks: [] };\n");
 			status_check(&all_ok, 0, "This router is not supported by the Tomato64 migration build");
+		}
 		return 1;
 	}
+
+	if (!dump)
+		printf("\nt64 = { model: '%s', ok: 0, bd: 0, checks: [] };\n", board->name);
 
 	orig = malloc(board->bd_size);
 	copy = malloc(board->bd_size);

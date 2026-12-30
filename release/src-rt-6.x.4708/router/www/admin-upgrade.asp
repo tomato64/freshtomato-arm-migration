@@ -81,6 +81,8 @@ function showT64() {
 		s += '<br><b>Ask for help before going on. Details are in /tmp/t64-migration.log.<\/b><br>';
 	if (t64.bd)
 		s += '<br>&raquo; <a href="/board_data/board_data-'+t64.model.toLowerCase()+'.bin?_http_id=<% nv(http_id); %>">Download board_data backup<\/a> - unique to this router and cannot be re-created. Keep it somewhere safe, off the router.';
+	if (t64.model)
+		s += '<br>&raquo; <a href="/mtd_backup/mtd-backup-'+t64.model.toLowerCase()+'.tar.gz?_http_id=<% nv(http_id); %>">Download full MTD backup (.tar.gz)<\/a> - complete backup of all flash partitions and NVRAM before repartitioning.';
 
 	elem.setInnerHTML('afu-t64', s);
 }
