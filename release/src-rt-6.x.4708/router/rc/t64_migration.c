@@ -496,12 +496,6 @@ static unsigned int mtd_size(const char *name)
  * Checks flash and nvram as they are now, and changes neither.
  */
 
-static int is_linksys_ea6xxx(void)
-{
-	int m = get_model();
-	return (m == MODEL_EA6400 || m == MODEL_EA6700 || m == MODEL_EA6900);
-}
-
 static const char *find_ea6900_board_name(void)
 {
 	return (get_model() == MODEL_EA6900) ? "EA6900" : NULL;
