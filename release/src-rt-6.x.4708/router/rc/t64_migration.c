@@ -518,6 +518,10 @@ static const char *find_linksys_board_name(void)
 		return "RT-AC56U";
 	if (get_model() == MODEL_RTN18U)
 		return "RT-N18U";
+#ifdef TCONFIG_AC3200
+	if (get_model() == MODEL_RTAC3200)
+		return "RT-AC3200";
+#endif
 	if (get_model() == MODEL_EA6900)
 		return "EA6900";
 	if (get_model() == MODEL_EA6400)
