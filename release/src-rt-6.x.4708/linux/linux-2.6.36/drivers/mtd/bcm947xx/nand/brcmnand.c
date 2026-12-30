@@ -777,6 +777,7 @@ extern int is_t64_expanded_ea6900(void);
 extern int is_t64_expanded_ea6700(void);
 extern int is_t64_expanded_ea6500v2(void);
 extern int is_t64_expanded_ea6400(void);
+extern int is_t64_expanded_ea6300v1(void);
 
 struct mtd_partition *
 init_brcmnand_mtd_partitions(struct mtd_info *mtd, uint64_t size)
@@ -835,7 +836,7 @@ init_brcmnand_mtd_partitions(struct mtd_info *mtd, uint64_t size)
 		     offset = 0x3c00000;
 		}
 
-	if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || is_t64_expanded_ea6400()))))
+	if ((is_t64_expanded_ea6900() || (is_t64_expanded_ea6700() || (is_t64_expanded_ea6500v2() || (is_t64_expanded_ea6400() || is_t64_expanded_ea6300v1())))))
 		offset = 0x7E00000;
 
 	brcmnand_parts[0].offset = offset;
