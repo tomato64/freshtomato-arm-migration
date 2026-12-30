@@ -162,6 +162,11 @@ r6400init:
 r6400v2init:
 	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6400v2" BOARDID_FILE="compatible_r6400v2.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6700v1t64rec:
+	@printf 'UBI#\001' > wnrtool/compatible_r7000_t64.txt
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6700v1-T64recovery" BOARDID_FILE="compatible_r7000_t64.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6700v1init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6700v1" BOARDID_FILE="compatible_r6700v1.txt" FW_CFG_FILE="tomato_cfg.h"
 

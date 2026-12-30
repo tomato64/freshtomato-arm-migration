@@ -99,6 +99,19 @@ static const struct t64_board t64_boards[] = {
 		.srom_check = { "pci/1/1/sromrev", "pci/2/1/sromrev", NULL },
 	},
 	{
+		.name = "R6700v1",
+		.boardnum = "32",
+		.boardtype = "0x0665",
+		.boardrev = "0x1301",
+		.id_prefix = "U12H270T10",
+		.ids = { "U12H270T10_NETGEAR", NULL },
+		.bd_orig = 0x2200000,
+		.bd_size = 0x40000,
+		.et_macs = { "et0macaddr", NULL },
+		.radio_macs = { "pci/1/1/macaddr", "pci/2/1/macaddr", NULL },
+		.srom_check = { "pci/1/1/sromrev", "pci/2/1/sromrev", NULL },
+	},
+	{
 		/* GMAC3 board: CFE seeds et2macaddr, FreshTomato copies it to et0macaddr */
 		.name = "R8000",
 		.boardnum = "32",
