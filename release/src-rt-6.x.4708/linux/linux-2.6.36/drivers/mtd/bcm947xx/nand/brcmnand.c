@@ -826,7 +826,7 @@ init_brcmnand_mtd_partitions(struct mtd_info *mtd, uint64_t size)
 		else if (nvram_match("boardnum","679") &&
 			 nvram_match("boardtype", "0x0646") &&
 			 nvram_match("boardrev", "0x1110")) {
-		     offset = 0x2180000;
+		     offset = nvram_match("board_id", "U12H245T00_NETGEAR") ? 0x7E00000 : 0x2180000;
 		}
 #else /* single core */
 		/* R6200V2 */

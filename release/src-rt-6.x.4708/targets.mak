@@ -121,6 +121,13 @@ r6900init:
 r6200v2init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y ARMCPUSMP="up" B=E IPV6SUPP=y DPSTA=n BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6200v2" BOARDID_FILE="compatible_r6200v2.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6250t64:
+	@$(MAKE) e NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR_LIGHT" UFSD="ASUS" DPSTA=y BSD=y IRQBALANCE=y V2="T64migration"
+
+r6250t64rec:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6250-T64recovery" BOARDID_FILE="compatible_r6250.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6250init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6250" BOARDID_FILE="compatible_r6250.txt" FW_CFG_FILE="tomato_cfg.h"
 

@@ -58,6 +58,7 @@
  */
 struct t64_board {
 	const char *name;
+	const char *boardnum;
 	const char *boardtype;		/* boardnum 32 + this + boardrev */
 	const char *boardrev;
 	const char *id_prefix;		/* board_data starts with this board ID */
@@ -73,6 +74,7 @@ struct t64_board {
 static const struct t64_board t64_boards[] = {
 	{
 		.name = "R7000",
+		.boardnum = "32",
 		.boardtype = "0x0665",
 		.boardrev = "0x1301",
 		.id_prefix = "U12H270T",
@@ -86,6 +88,7 @@ static const struct t64_board t64_boards[] = {
 	{
 		/* GMAC3 board: CFE seeds et2macaddr, FreshTomato copies it to et0macaddr */
 		.name = "R8000",
+		.boardnum = "32",
 		.boardtype = "0x0665",
 		.boardrev = "0x1101",
 		.id_prefix = "U12H315T",
@@ -99,6 +102,7 @@ static const struct t64_board t64_boards[] = {
 	{
 		/* R6400 (T00), R6400v2 (T20, T30), R6700v3 (T77), XR300 (T78) */
 		.name = "R6400",
+		.boardnum = "32",
 		.boardtype = "0x0646",
 		.boardrev = "0x1601",
 		.id_prefix = "U12H332T",
@@ -106,6 +110,21 @@ static const struct t64_board t64_boards[] = {
 		         "U12H332T77_NETGEAR", "U12H332T78_NETGEAR", NULL },
 		.bd_orig = 0x7200000,
 		.bd_size = 0x80000,
+		.in_place = 1,
+		.et_macs = { "et0macaddr", NULL },
+		.radio_macs = { "pci/1/1/macaddr", "pci/2/1/macaddr", NULL },
+		.srom_check = { "pci/1/1/sromrev", "pci/2/1/sromrev", NULL },
+	},
+	{
+		/* R6250: factory board_data sits at 0x200000 below linux (0x220000-0x7E00000) */
+		.name = "R6250",
+		.boardnum = "679",
+		.boardtype = "0x0646",
+		.boardrev = "0x1110",
+		.id_prefix = "U12H245T",
+		.ids = { "U12H245T00_NETGEAR", NULL },
+		.bd_orig = 0x200000,
+		.bd_size = 0x20000,
 		.in_place = 1,
 		.et_macs = { "et0macaddr", NULL },
 		.radio_macs = { "pci/1/1/macaddr", "pci/2/1/macaddr", NULL },
@@ -137,12 +156,11 @@ static const struct t64_board *find_board(void)
 {
 	unsigned int i;
 
-	if (!nvram_match("boardnum", "32"))
-		return NULL;
-
 	for (i = 0; i < sizeof(t64_boards) / sizeof(t64_boards[0]); i++) {
-		if (nvram_match("boardtype", (char *)t64_boards[i].boardtype) &&
-		    nvram_match("boardrev", (char *)t64_boards[i].boardrev))
+		if (nvram_match("boardnum", (char *)t64_boards[i].boardnum) &&
+		    nvram_match("boardtype", (char *)t64_boards[i].boardtype) &&
+		    nvram_match("boardrev", (char *)t64_boards[i].boardrev) &&
+		    strncmp(nvram_safe_get("board_id"), t64_boards[i].id_prefix, strlen(t64_boards[i].id_prefix)) == 0)
 			return &t64_boards[i];
 	}
 
