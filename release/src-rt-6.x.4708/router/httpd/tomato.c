@@ -2035,6 +2035,11 @@ static void wo_board_data(char *url)
 	free(buf);
 }
 
+static void wo_mtd_backup(char *url)
+{
+	web_pipecmd("/sbin/t64-status mtd_backup | gzip -c", WOF_NONE);
+}
+
 static void wo_nvram(char *url)
 {
 	web_pipecmd("nvram show", WOF_NONE);
