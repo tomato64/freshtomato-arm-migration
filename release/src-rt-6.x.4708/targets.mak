@@ -118,6 +118,11 @@ ex7000init:
 ex6200init:
 	@$(MAKE) bin NVRAM_64K=y SPI=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y KERN_SIZE_OPT=y DO_OPTIMIZE_SIZE=y NO_CIFS=y NO_JFFS=y NO_BONDING=y NO_SAMBA=y BUILD_DESC="initial" NETGEAR_CHK="EX6200" BOARDID_FILE="compatible_ex6200.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6900t64rec:
+	@printf 'UBI#\001' > wnrtool/compatible_r7000_t64.txt
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6900-T64recovery" BOARDID_FILE="compatible_r7000_t64.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6900init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6900" BOARDID_FILE="compatible_r6900.txt" FW_CFG_FILE="tomato_cfg.h"
 
