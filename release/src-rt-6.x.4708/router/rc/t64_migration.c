@@ -506,6 +506,8 @@ static const char *find_linksys_board_name(void)
 {
 	if (get_model() == MODEL_DIR868L)
 		return "DIR-868L";
+	if (get_model() == MODEL_WZR1750)
+		return "WZR-1750DHP";
 	if (get_model() == MODEL_EA6900)
 		return "EA6900";
 	if (get_model() == MODEL_EA6400)
@@ -527,7 +529,8 @@ static int check_linksys_status(const char *name, int dump)
 		return 1;
 
 	printf("\nt64 = { model: '%s', ok: 0, bd: 0, checks: [] };\n", name);
-	status_check(&all_ok, mtd_size("linux") == 0x7C00000, "Flash layout: 124 MB available for Tomato64");
+	unsigned int exp = (get_model() == MODEL_WZR1750) ? 0x7700000 : 0x7C00000;
+	status_check(&all_ok, mtd_size("linux") == exp, "Flash layout: %u MB available for Tomato64", exp >> 20);
 	if (is_linksys_ea6xxx())
 		status_check(&all_ok, nvram_match("bootpartition", "0"), "Linksys CFE primary boot partition active (bootpartition=0)");
 	status_check(&all_ok, !bad_mac(mac), "LAN MAC address in NVRAM");
