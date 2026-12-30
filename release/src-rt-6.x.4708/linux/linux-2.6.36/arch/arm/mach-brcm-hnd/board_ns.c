@@ -866,6 +866,13 @@ lookup_nflash_rootfs_offset(hndnand_t *nfl, struct mtd_info *mtd, int offset, si
 	return shift + off;
 }
 
+int is_t64_expanded_ea6700(void)
+{
+	return (nvram_match("boardnum", "01") || nvram_match("boardnum", "1") || nvram_get("boardnum") == NULL) &&
+	       nvram_match("boardtype", "0xF646") && nvram_match("boardrev", "0x1100") &&
+	       (strstr(nvram_safe_get("modelNumber"), "EA6500") == NULL);
+}
+
 int is_t64_expanded_ea6900(void)
 {
 	return (nvram_match("boardnum", "01") || nvram_match("boardnum", "1") || nvram_get("boardnum") == NULL) &&
@@ -1025,7 +1032,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			  nvram_match("boardrev", "0x1200"))) {
 			bcm947xx_nflash_parts[nparts].size -= 0x100000;
 		}
-		else if (is_t64_expanded_ea6900()) {
+		else if ((is_t64_expanded_ea6900() || is_t64_expanded_ea6700())) {
 			bcm947xx_nflash_parts[nparts].size = 0x7C00000;
 		}
 		
@@ -1093,7 +1100,7 @@ init_nflash_mtd_partitions(hndnand_t *nfl, struct mtd_info *mtd, size_t size)
 			  nvram_match("boardrev", "0x1200"))) {
 			bcm947xx_nflash_parts[nparts].size -= 0x100000;
 		}
-		else if (is_t64_expanded_ea6900()) {
+		else if ((is_t64_expanded_ea6900() || is_t64_expanded_ea6700())) {
 			bcm947xx_nflash_parts[nparts].size = 0x7E00000 - shift;
 		}
     
