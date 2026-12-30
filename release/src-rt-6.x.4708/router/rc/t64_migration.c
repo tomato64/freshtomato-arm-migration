@@ -512,6 +512,8 @@ static const char *find_linksys_board_name(void)
 		return "RT-AC68U";
 	if (get_model() == MODEL_RTAC1900P)
 		return "RT-AC1900P";
+	if (get_model() == MODEL_RTAC66U_B1)
+		return "RT-AC66U_B1";
 	if (get_model() == MODEL_EA6900)
 		return "EA6900";
 	if (get_model() == MODEL_EA6400)
