@@ -831,6 +831,7 @@ struct mtd_partition brcmnand_parts[] = {
 };
 
 extern int is_t64_expanded_rtac3100(void);
+extern int is_t64_expanded_rtac88u(void);
 
 struct mtd_partition *
 init_brcmnand_mtd_partitions(struct mtd_info *mtd, uint64_t size)
@@ -842,7 +843,7 @@ init_brcmnand_mtd_partitions(struct mtd_info *mtd, uint64_t size)
 
 	knldev = soc_knl_dev((void *)brcmnand->sih);
 	if (knldev == SOC_KNLDEV_NANDFLASH)
-		offset = is_t64_expanded_rtac3100() ? 0x7E00000 : nfl_boot_os_size(brcmnand->nfl);
+		offset = (is_t64_expanded_rtac3100() || is_t64_expanded_rtac88u()) ? 0x7E00000 : nfl_boot_os_size(brcmnand->nfl);
 
 #ifndef CONFIG_YAFFS_FS
 	/* Since JFFS2 still uses uint32 for size, hence we have to force the size < 4GB */
