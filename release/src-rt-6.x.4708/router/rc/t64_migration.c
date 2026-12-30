@@ -508,6 +508,8 @@ static const char *find_linksys_board_name(void)
 		return "DIR-868L";
 	if (get_model() == MODEL_WZR1750)
 		return "WZR-1750DHP";
+	if (get_model() == MODEL_RTAC68U && nvram_match("boardrev", "0x1100"))
+		return "RT-AC68U";
 	if (get_model() == MODEL_EA6900)
 		return "EA6900";
 	if (get_model() == MODEL_EA6400)
