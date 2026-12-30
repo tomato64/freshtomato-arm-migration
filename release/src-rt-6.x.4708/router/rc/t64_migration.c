@@ -521,6 +521,8 @@ static const char *find_linksys_board_name(void)
 #ifdef TCONFIG_BCM714
 	if (get_model() == MODEL_RTAC3100)
 		return "RT-AC3100";
+	if (get_model() == MODEL_RTAC88U)
+		return "RT-AC88U";
 #endif
 #ifdef TCONFIG_AC3200
 	if (get_model() == MODEL_RTAC3200)
@@ -540,6 +542,8 @@ static int check_linksys_status(const char *name, int dump)
 	int all_ok = 1;
 	const char *mac = nvram_get("et0macaddr");
 
+	if (!mac || bad_mac(mac))
+		mac = nvram_get("et1macaddr");
 	if (!mac || bad_mac(mac))
 		mac = nvram_get("et2macaddr");
 
