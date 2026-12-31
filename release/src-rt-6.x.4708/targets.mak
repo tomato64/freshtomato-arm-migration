@@ -1,8 +1,14 @@
+ac68t64:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="ASUS" DPSTA=y BSD=y B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
+
 ac68e:
 	@$(MAKE) e NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="ASUS" TUXERA=y TUXERA_HFS=y LINUX_MTD=48 BRCM_NAND_JFFS2=y DPSTA=y BSD=y IRQBALANCE=y
 
 ac68z:
 	@$(MAKE) z NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="ASUS" TUXERA=y TUXERA_HFS=y LINUX_MTD=48 BRCM_NAND_JFFS2=y DPSTA=y BSD=y IRQBALANCE=y
+
+n18t64:
+	@$(MAKE) bin NVRAM_64K=y NAND=y ARMCPUSMP="up" ASUS_TRX="ASUS" DPSTA=n BSD=n B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
 
 n18e:
 	@$(MAKE) e NVRAM_64K=y NAND=y ARMCPUSMP="up" ASUS_TRX="ASUS" UFSD="ASUS" LINUX_MTD=48 BRCM_NAND_JFFS2=y DPSTA=n BSD=n
@@ -21,6 +27,9 @@ ac18y:
 
 f9ke:
 	@$(MAKE) e NVRAM_64K=y SPI=y ASUS_TRX="BELKIN" ARMCPUSMP="up" TUXERA=y TUXERA_HFS=y DPSTA=n BSD=y
+
+dir868lt64:
+	@$(MAKE) bin NVRAM_SIZE=32 NAND=y BCMSMP=y ASUS_TRX="DLINK" DPSTA=y BSD=n B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
 
 dir868l:
 	@$(MAKE) bin NVRAM_SIZE=32 NAND=y BCMSMP=y ASUS_TRX="DLINK" CTF=y GRO=y NTFS=y HFS=y BBEXTRAS=y USBEXTRAS=y EBTABLES=y IPV6SUPP=y MEDIASRV=y B=E BUILD_DESC="Custom" USB="USB" \
@@ -44,11 +53,11 @@ r7000z:
 #               at 0x2200000, which on a Tomato64 router is a UBI erase-block header
 #               ("UBI#\x01\0\0\0"), so the recovery .chk carries that as its board ID.
 r7000t64:
-	@$(MAKE) e NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" UFSD="ASUS" DPSTA=y BSD=y IRQBALANCE=y V2="T64migration"
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
 
 r7000t64rec:
 	@printf 'UBI#\001' > wnrtool/compatible_r7000_t64.txt
-	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
 	    NETGEAR_CHK="R7000-T64recovery" BOARDID_FILE="compatible_r7000_t64.txt" FW_CFG_FILE="tomato_cfg.h"
 
 ex7000e:
@@ -79,10 +88,10 @@ r6400e:
 #               CFE still reads the factory board_data with Tomato64 installed, so it
 #               carries the normal R6400 board ID; the plain r6400init .chk works too.
 r6400t64:
-	@$(MAKE) e NVRAM_128K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" UFSD="ASUS" DPSTA=y BSD=y IRQBALANCE=y V2="T64migration"
+	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
 
 r6400t64rec:
-	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
 	    NETGEAR_CHK="R6400-T64recovery" BOARDID_FILE="compatible_r6400.txt" FW_CFG_FILE="tomato_cfg.h"
 
 # same firmware as r6400t64rec, with the R6400v2 board ID (U12H332T20)
@@ -92,6 +101,9 @@ r6400v2t64rec:
 
 r6400z:
 	@$(MAKE) z NVRAM_128K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" UFSD="ASUS" DPSTA=y BSD=y IRQBALANCE=y
+
+xr300t64:
+	@$(MAKE) bin NVRAM_128K=y DRAM_512M=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
 
 xr300e:
 	@$(MAKE) e NVRAM_128K=y DRAM_512M=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR" UFSD="ASUS" DPSTA=y BSD=y IRQBALANCE=y
@@ -111,14 +123,37 @@ ex7000init:
 ex6200init:
 	@$(MAKE) bin NVRAM_64K=y SPI=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y KERN_SIZE_OPT=y DO_OPTIMIZE_SIZE=y NO_CIFS=y NO_JFFS=y NO_BONDING=y NO_SAMBA=y BUILD_DESC="initial" NETGEAR_CHK="EX6200" BOARDID_FILE="compatible_ex6200.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6900t64rec:
+	@printf 'UBI#\001' > wnrtool/compatible_r7000_t64.txt
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6900-T64recovery" BOARDID_FILE="compatible_r7000_t64.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6900init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6900" BOARDID_FILE="compatible_r6900.txt" FW_CFG_FILE="tomato_cfg.h"
 
 r6200v2init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y ARMCPUSMP="up" B=E IPV6SUPP=y DPSTA=n BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6200v2" BOARDID_FILE="compatible_r6200v2.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6250t64:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR_LIGHT" DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
+
+r6250t64rec:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6250-T64recovery" BOARDID_FILE="compatible_r6250.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6250init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6250" BOARDID_FILE="compatible_r6250.txt" FW_CFG_FILE="tomato_cfg.h"
+
+r6300v2t64:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="NETGEAR_LIGHT" DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
+
+r6300v2t64rec:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6300v2-T64recovery" BOARDID_FILE="compatible_r6300v2.txt" FW_CFG_FILE="tomato_cfg.h"
+
+r6300v2t64rec_ch:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6300v2_ch-T64recovery" BOARDID_FILE="compatible_r6300v2_ch.txt" FW_CFG_FILE="tomato_cfg.h"
 
 r6300v2init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6300v2" BOARDID_FILE="compatible_r6300v2.txt" FW_CFG_FILE="tomato_cfg.h"
@@ -129,14 +164,31 @@ r6300v2init_ch:
 r6400init:
 	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6400" BOARDID_FILE="compatible_r6400.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6400v2t64rec:
+	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6400v2-T64recovery" BOARDID_FILE="compatible_r6400v2.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6400v2init:
 	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6400v2" BOARDID_FILE="compatible_r6400v2.txt" FW_CFG_FILE="tomato_cfg.h"
+
+r6700v1t64rec:
+	@printf 'UBI#\001' > wnrtool/compatible_r7000_t64.txt
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6700v1-T64recovery" BOARDID_FILE="compatible_r7000_t64.txt" FW_CFG_FILE="tomato_cfg.h"
 
 r6700v1init:
 	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6700v1" BOARDID_FILE="compatible_r6700v1.txt" FW_CFG_FILE="tomato_cfg.h"
 
+r6700v3t64rec:
+	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="R6700v3-T64recovery" BOARDID_FILE="compatible_r6700v3.txt" FW_CFG_FILE="tomato_cfg.h"
+
 r6700v3init:
 	@$(MAKE) bin NVRAM_128K=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="R6700v3" BOARDID_FILE="compatible_r6700v3.txt" FW_CFG_FILE="tomato_cfg.h"
+
+xr300t64rec:
+	@$(MAKE) bin NVRAM_128K=y DRAM_512M=y NAND=y BCMSMP=y DPSTA=y B=E NO_XXTP=y NO_ZEBRA=y NO_UPNP=y NO_ADBLOCK=y NO_FTP=y NO_L7=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration" \
+	    NETGEAR_CHK="XR300-T64recovery" BOARDID_FILE="compatible_xr300.txt" FW_CFG_FILE="tomato_cfg.h"
 
 xr300init:
 	@$(MAKE) bin NVRAM_128K=y DRAM_512M=y NAND=y BCMSMP=y B=E IPV6SUPP=y DPSTA=y BSD=y OPENSSL35=y BUILD_DESC="initial" NETGEAR_CHK="XR300" BOARDID_FILE="compatible_xr300.txt" FW_CFG_FILE="tomato_cfg.h"
@@ -147,6 +199,9 @@ ws880e:
 ws880y:
 	@$(MAKE) y NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="HUAWEI" DPSTA=y BSD=y IRQBALANCE=y
 
+wzr1750t64:
+	@$(MAKE) bin NVRAM_SIZE=32 SPI=y DRAM_512M=y NAND=y BCMSMP=y ASUS_TRX="BUFFALO" LINUX_MTD=119 DPSTA=y BSD=n B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
+
 wzr1750:
 	@$(MAKE) bin NVRAM_SIZE=32 SPI=y DRAM_512M=y NAND=y BCMSMP=y ASUS_TRX="BUFFALO" LINUX_MTD=119 CTF=y GRO=y NTFS=y HFS=y BBEXTRAS=y USBEXTRAS=y EBTABLES=y IPV6SUPP=y MEDIASRV=y B=E BUILD_DESC="Custom" USB="USB" \
 	    DNSSEC=y DNSCRYPT=y STUBBY=y HAVEGED=y UPS=y NANO=y OPENSSL35=y DPSTA=y BSD=n IRQBALANCE=y PROXY=y
@@ -154,6 +209,12 @@ wzr1750:
 wzr1750wg:
 	@$(MAKE) bin NVRAM_SIZE=32 SPI=y DRAM_512M=y NAND=y BCMSMP=y ASUS_TRX="BUFFALO" LINUX_MTD=119 CTF=y GRO=y NTFS=y HFS=y BBEXTRAS=y USBEXTRAS=y EBTABLES=y IPV6SUPP=y MEDIASRV=y B=E BUILD_DESC="Custom_WG" USB="USB" \
 	    DNSSEC=y DNSCRYPT=y STUBBY=y HAVEGED=y UPS=y NANO=y OPENSSL35=y DPSTA=y BSD=n IRQBALANCE=y PROXY=y WIREGUARD=y
+
+ea6900t64:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="LINKSYS" FAILSAFE_UPGRADE=n DPSTA=y BSD=y B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
+
+ea6700t64:
+	@$(MAKE) bin NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="LINKSYS" FAILSAFE_UPGRADE=n DPSTA=y BSD=y B=E IPV6SUPP=y OPENSSL35=y BUILD_DESC="initial" V2="T64migration"
 
 ea6700e:
 	@$(MAKE) e NVRAM_64K=y NAND=y BCMSMP=y ASUS_TRX="LINKSYS" FAILSAFE_UPGRADE=n DPSTA=y BSD=y IRQBALANCE=y
@@ -175,3 +236,12 @@ ea6350v2y:
 
 r1do:
 	@$(MAKE) o NVRAM_64K=y BCMSMP=y XIAOMI_TRX="R1D" SATA=y NO_JFFS=y FANCTRL=y DPSTA=y TUXERA=y TUXERA_HFS=y BSD=y
+
+
+t64all:
+	@for t in ac68t64 n18t64 dir868lt64 r7000t64 r6400t64 xr300t64 r6250t64 r6300v2t64 wzr1750t64 ea6900t64 ea6700t64; do \
+		echo "=== Building $$t ==="; \
+		rm -f tomato_profile.mak; \
+		$(MAKE) -C router nvram-clean shared-clean rc-clean httpd-clean www-clean busybox-clean >/dev/null 2>&1 || true; \
+		$(MAKE) $$t || exit 1; \
+	done
